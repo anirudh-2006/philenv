@@ -11,12 +11,15 @@ An RL environment. A model gets a philosophical argument in English plus its fix
 
 The difficulty test can take hours on this Mac (M4 Air, 16 GB). Ask before starting a full run.
 
-## State on 29 December 2026
+## State on 1 January 2027
 
-- First run, old prompt, results in `~/philenv_v1/results`: T09 solved on attempt 1. T01 failed all 4 attempts.
-- Why T01 failed: every attempt repeated the `theorem` line, which the checker rejected at the time. Attempts 1 and 2 also had wrong countermodels. Attempt 3 had a correct countermodel in broken Lean.
-- Since then: the parser drops a repeated `theorem` line, the prompt has two worked examples and a rule about `def`, and feedback shows errors only.
-- Next: rerun T09 and T01 with the new prompt, then all 10 tasks.
+- All 27 tests pass. The code is in a private GitHub repo, `anirudh-2006/philenv`.
+- First full run on the current prompt (qwen3.5:9b, 1 episode per task, 4 for T01), in `results/`: valid tasks solved in 4 of 5 episodes (T02, T06, T08, T09; not T04), invalid tasks in 0 of 8 (T01, T03, T05, T07, T10).
+- The first verdict was right in 12 of 13 episodes. T04 was called INVALID on all 4 attempts.
+- Main problem: refutations. Correct countermodels appeared in T01, T03 and T07 but never became an accepted proof.
+- Older results came from earlier prompts and are not comparable: `~/philenv_v1/results` and the two `results_2026-12-29_*` folders.
+- Next: make some invalid tasks solvable, for example with easier countermodel tasks, then retest with more samples.
+- Not ready for training. Still needed: the formalisation review, many more tasks with whole topics held out, a container for the checker, and a trainer with a GPU.
 
 ## Decisions
 
